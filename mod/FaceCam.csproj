@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <Version>0.2.2</Version>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <DebugSymbols Condition="'$(Configuration)' == 'Release'">false</DebugSymbols>
+    <EnableModDeploy>false</EnableModDeploy>
+    <EnableModZip>false</EnableModZip>
+    <GamePath>$(MSBuildThisFileDirectory)..\.build\refs</GamePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="FaceCam.Tests" />
+    <!-- Local reference assemblies only. Never resolve, install or publish into Steam. -->
+    <Reference Include="Stardew Valley;StardewValley.GameData;MonoGame.Framework;xTile;Steamworks.NET;StardewModdingAPI">
+      <HintPath>$(GamePath)\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony;SMAPI.Toolkit.CoreInterfaces">
+      <HintPath>$(GamePath)\smapi-internal\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

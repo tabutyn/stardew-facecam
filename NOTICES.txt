@@ -1,0 +1,33 @@
+Farmer FaceCam 0.2.2
+
+Original FaceCam code, procedural artwork and the camera, image handling and
+VP8 integration adapted from BallRoller Games are covered by LICENSE.
+Third-party code and model files retain their own terms.
+
+The WebM Project libvpx 1.17.0 is statically linked. See licenses/libvpx-LICENSE.txt
+and licenses/libvpx-PATENTS.txt. Linux uses stb_image 2.30 for MJPEG input.
+See licenses/stb-LICENSE.txt and the original copyright in the header.
+
+FaceCamNative includes the XNNPACK CPU engine built from source. The
+build also uses cpuinfo, clog, pthreadpool, FP16, FXdiv and PSimd.
+See licenses/Runtime-Notices.txt for complete license texts and
+licenses/inference-sources.json for source revisions and archive hashes.
+No separate inference library or first-run download is required.
+
+Google MediaPipe BlazeFace short-range float16 revision 1 is bundled unmodified.
+https://developers.google.com/edge/mediapipe/solutions/vision/face_detector
+Google MediaPipe Selfie Multiclass 256x256 float32 revision 1 is bundled unmodified.
+https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter
+Google MediaPipe Face Mesh (468 landmarks) is bundled unmodified.
+https://storage.googleapis.com/mediapipe-assets/face_landmark.tflite
+https://github.com/google-ai-edge/mediapipe/tree/master/mediapipe/modules/face_landmark
+MediaPipe canonical face mesh, v0.10.21, bundled unmodified.
+https://github.com/google-ai-edge/mediapipe/blob/v0.10.21/mediapipe/modules/face_geometry/data/canonical_face_model.obj
+See licenses/model-LICENSE.txt for Apache License 2.0.
+Model cards and source evidence
+https://storage.googleapis.com/mediapipe-assets/MediaPipe%20BlazeFace%20Model%20Card%20%28Short%20Range%29.pdf
+https://storage.googleapis.com/mediapipe-assets/Model%20Card%20Multiclass%20Segmentation.pdf
+https://pypi.org/project/mediapipe/0.10.21/#files
+
+This is an independent fan mod. Stardew Valley, Steam, SMAPI and Harmony
+are external requirements. Their binaries and game artwork are not included.

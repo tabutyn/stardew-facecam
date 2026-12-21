@@ -1,0 +1,112 @@
+FARMER FACECAM  0.2.2   •   Private test build
+Stardew Valley 1.6.15   •   SMAPI 4.5.2   •   Steam online co-op or solo preview
+
+The CPU inference engine and models are included. No setup script is needed.
+
+Choose your ZIP
+
+• Windows x64 uses the default Media Foundation camera.
+• macOS 13 or newer uses one universal ZIP for Intel and Apple Silicon.
+  Extract it using Finder on the Mac to preserve the camera helper's permissions.
+  When you first turn on Camera, allow the camera request. To review
+  access, open System Settings > Privacy & Security > Camera. The helper has
+  a local signature only and has not been notarized. If macOS blocks it,
+  leave security protections enabled and use the local build in README.md.
+• Linux x86-64 uses the native Steam game and a V4L2 camera with YUYV or MJPEG.
+  The supplied build requires glibc 2.34+.
+  The first compatible /dev/video0 through /dev/video31 is used. Check webcam
+  permissions if using a sandboxed Steam client. Proton is untested.
+
+Install
+
+1. Close the game. Use an isolated game copy and test farm for first use.
+   Each participant including the host needs SMAPI 4.5.2 from https://smapi.io/
+   and the matching FaceCam version for their operating system.
+2. Extract FarmerFaceCam into the Mods folder used by that SMAPI instance.
+   Verify Mods/FarmerFaceCam/manifest.json exists. Keep assets together.
+   When upgrading, keep your config.json and any old fit.json.
+3. Load a farm. Open the pause menu and choose the camera tab immediately
+   left of Exit. Check Camera to start. Uncheck it to stop.
+
+Playing
+
+• Camera starts off. On a solo farm, only you see your face. In online
+  co-op, turning on Camera shares your face with participating players
+  on your map. Switching between solo and multiplayer stops the camera.
+• Open FaceCam to see camera status and viewer count. A held frame means
+  tracking has paused. You can receive video with your own camera off.
+• FaceCam requests up to 30 FPS. The actual rate depends on the camera,
+  lighting and computer. The video sits above your shirt and body,
+  underneath your pixel hair and hat.
+• The webcam works like a mirror. Other players see the same mirrored
+  face. Movement keys and saved fit offsets stay in game coordinates.
+• Turn your head, nod or lean sideways. Your farmer's head moves relative
+  to the body. From behind, a right turn or lean moves the head right
+  on screen. In profile a sideways lean tips the brim toward or away
+  from the camera. Fast turns update before the video finishes processing.
+  After a tracking gap, the held face eases back into live video.
+  At a strong turn, FaceCam mirrors visible features onto the hidden side.
+  Turn back toward the camera if a full profile causes tracking to pause.
+• Use the default camera in good light. Keep only one person in frame.
+  If tracking drops, your last good face stays in place and turns with you.
+  Existing viewers keep their last picture. Live updates resume automatically.
+  Turn off Camera to clear your face. Changing maps also clears the held image.
+  FaceCam stays visible in bed and when you get up. Swimming, passing out,
+  portraits and unsupported poses use normal art.
+• Players without the mod still see ordinary farmers. A modded host is required
+  for sharing. Split-screen, GOG and LAN-only multiplayer are unsupported.
+
+FaceCam options
+
+• The left preview shows the mirrored camera, including your surroundings.
+  Only this menu displays it. The right preview shows the live 3D mesh.
+  The farmer below shows the finished look with your clothing and hat.
+  You can stay on the tab while the camera starts and tracking loads.
+• Video scale, Hair scale and Hat scale range from 50% to 150%.
+  Hat height and Hair height move their layers up (+) or down (-) by
+  up to 60 pixels at normal game zoom. Right-click any row to reset it.
+• The mod receives video from eligible players on your map automatically.
+  It sends only the masked cutout, and only when you enable Camera.
+• Drag a slider, use minus or plus, or right-click a row to reset it.
+  Changes apply automatically and are stored in config.json. Camera
+  consent lasts only for the current session. No images are saved.
+• An existing fit.json is read only for earlier alignment and initial
+  dimensions. It is never edited. These settings stay out of farm saves.
+
+Privacy and settings
+
+The mod keeps your face, hair and a narrow strip beneath your chin.
+It removes the background and trims the neck locally. Tracking can miss an edge, so
+use a neutral background and play with people you trust.
+It uses no microphone and makes no recordings. Other players can take
+screenshots or record what they see. Check your surroundings before sharing.
+
+Head size follows the distance between your temples near the ears.
+Your jaw can move as you talk. Start by looking toward the camera.
+Keep the top of your hair in frame too. Front and side views use the
+webcam hair around your crown and temples. Equipped hats cover part of
+it. Hair or a tight crop can hide your ears. The farmer's pixel hair sits
+over the webcam hair. A thin black outline frames your face from the front
+and sides, with smooth shading sampled from your cheeks.
+The Straw Hat and swept hairstyle (style 0) each use 256 cel-shaded
+views rendered from 3D. The far brim and back hair sit behind your head.
+The fringe and near brim sit in front. The swept hair uses three shades
+of the farmer's hair color. A deep nod can cover your eyes.
+Looking left or right selects one of 16 directions. Looking up or down
+selects one of 16 tilt angles. FaceCam picks the closest view and keeps
+the brim attached as you lean. Other hair styles and hats retain their 16
+horizontal views. Your saved skin tone and fit stay unchanged.
+A single camera estimates depth, so the side shape is approximate.
+The normal head appears until the camera first detects a face.
+
+Turning away changes the farmer on screen. Other clients still receive the
+camera cutout while sharing is on. Uncheck Camera to stop sending video.
+
+If the camera fails, check your system camera permissions
+and close other apps using the device. If others cannot see you, verify
+that both players are on the same map, Steam is connected and the host is
+running the mod. Allow a few seconds for discovery and the first keyframe.
+
+To uninstall, close the game and remove Mods/FarmerFaceCam. No save conversion
+is needed. This is a test build. Online play with multiple Steam clients
+still needs verification.

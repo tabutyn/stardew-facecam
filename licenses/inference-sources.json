@@ -1,0 +1,32 @@
+{
+  "XNNPACK": {
+    "repository": "google/XNNPACK",
+    "commit": "bfea23551ac47c9d71b82120b299ff6173fc9097",
+    "sha256": "28aeb844c7f23ffc380ae4dbaa5d32d7db09f6f6639874108aec24a7e219357a"
+  },
+  "cpuinfo": {
+    "repository": "pytorch/cpuinfo",
+    "commit": "ef634603954d88d2643d5809011288b890ac126e",
+    "sha256": "c2280fbbc42094bfa39181231fdcf08b310e61a58159f5186b150ef58fc9b5e0"
+  },
+  "FP16": {
+    "repository": "Maratyszcza/FP16",
+    "commit": "4dfe081cf6bcd15db339cf2680b9281b8451eeb3",
+    "sha256": "90f20492621d5ed80b442aa682ff92d7ccf333ac8fac4a10e7e02afb159f3c13"
+  },
+  "FXdiv": {
+    "repository": "Maratyszcza/FXdiv",
+    "commit": "63058eff77e11aa15bf531df5dd34395ec3017c8",
+    "sha256": "ec74d882a0a47cfd9c0f95bc4fae9901a4ade802a96a3b76e02671bb7340a4c5"
+  },
+  "pthreadpool": {
+    "repository": "Maratyszcza/pthreadpool",
+    "commit": "4fe0e1e183925bf8cfa6aae24237e724a96479b8",
+    "sha256": "9e8fb6a8ce03616b84f773d7b50ebe0ea2fe3af5b7df6c6f96fa6b3f049a3303"
+  },
+  "psimd": {
+    "repository": "Maratyszcza/psimd",
+    "commit": "072586a71b55b7f8c584153d223e95687148a900",
+    "sha256": "f6c4dab91ae9a03b3019e7cab0572743afd0e1b6e75b97fcca50259c737c924e"
+  }
+}

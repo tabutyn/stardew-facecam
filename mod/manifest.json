@@ -1,0 +1,9 @@
+{
+  "Name": "Farmer FaceCam",
+  "Author": "BallRoller Games",
+  "Version": "0.2.2",
+  "Description": "Directional webcam portraits with live textured 3D profiles for Steam co-op on Windows, macOS and Linux.",
+  "UniqueID": "BallRoller.FarmerFaceCam",
+  "EntryDll": "FaceCam.dll",
+  "MinimumApiVersion": "4.5.2"
+}
