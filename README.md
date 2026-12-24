@@ -2,19 +2,23 @@
 
 Farmer FaceCam puts your live webcam face on your Stardew Valley farmer. Smile, tilt your head or turn to the side and your farmer’s face, hair and hat move with you.
 
-**[Download on Nexus Mods](https://www.nexusmods.com/stardewvalley/mods/57663?tab=files)** · [Watch the 30-second demo on YouTube](https://youtu.be/JV9NjegnfiQ) · [Installation](#using-a-compiled-build)
+**[Download on Nexus Mods](https://www.nexusmods.com/stardewvalley/mods/57663?tab=files)** · [Watch the 30-second demo](#see-it-in-action) · [Installation](#using-a-compiled-build)
 
 **0.2.2 beta** · Stardew Valley 1.6.15 · SMAPI 4.5.2 · Windows x64, Linux x64 and macOS 13+ (Intel and Apple Silicon)
 
 ## See it in action
 
-Click the preview to watch the webcam feed, 3D face mesh and farmer move together. [Skip to the farm at 0:10](https://youtu.be/JV9NjegnfiQ?t=10) to see the Straw Hat tilt and the face turn in profile.
+https://github.com/user-attachments/assets/a11aca5f-efae-42e0-9fb6-f951d598e9be
 
-[![Watch the demo on YouTube. The FaceCam tab shows the webcam feed, reconstructed face mesh, fitting controls and farmer preview.](docs/screenshots/facecam-menu.png)](https://youtu.be/JV9NjegnfiQ)
+The demo opens with the webcam feed, 3D mesh and farmer preview. At **0:10**, watch the farmer smile, tilt the Straw Hat and turn in profile. [Watch on YouTube](https://youtu.be/JV9NjegnfiQ)
+
+### Screenshots
 
 | Smile and head tilt | Side profile |
 |:---:|:---:|
 | ![A smiling farmer tilts the Straw Hat outside the farmhouse.](docs/screenshots/farmer-front.png) | ![The farmer faces right with the live face in profile under the pixel hair and hat.](docs/screenshots/farmer-profile.png) |
+
+![The FaceCam tab shows the webcam feed, reconstructed face mesh, fitting controls and farmer preview.](docs/screenshots/facecam-menu.png)
 
 ## Project status
 
