@@ -1,14 +1,22 @@
 # Farmer FaceCam
 
-Farmer FaceCam puts your live webcam face on your farmer in Stardew Valley. Turn your head or tilt it and the reconstructed face, hair and hat move together. The mod targets Stardew Valley 1.6.15 and SMAPI 4.5.2 on Windows, macOS and Linux.
+Farmer FaceCam puts your live webcam face on your Stardew Valley farmer. Smile, tilt your head or turn to the side and your farmer’s face, hair and hat move with you.
 
-Open the in-game menu and select **FaceCam** immediately left of Exit. **Camera** starts off each session. Turn it on for a private solo preview or to share with eligible players on your map in co-op. Reopen this tab to check sharing status or stop the camera.
+**[Download on Nexus Mods](https://www.nexusmods.com/stardewvalley/mods/57663?tab=files)** · [Watch the 30-second demo on YouTube](https://youtu.be/JV9NjegnfiQ) · [Installation](#using-a-compiled-build)
 
-This repository is self-contained apart from third-party dependencies and the player's own game references. BallRoller Games licenses the original project under [MIT](LICENSE). See [distribution notes](OPEN_SOURCE.md) and the [Mac signing guide](MAC_SIGNING.md).
+**0.2.2 beta** · Stardew Valley 1.6.15 · SMAPI 4.5.2 · Windows x64, Linux x64 and macOS 13+ (Intel and Apple Silicon)
+
+## See it in action
+
+Click the preview to watch the webcam feed, 3D face mesh and farmer move together. [Skip to the farm at 0:10](https://youtu.be/JV9NjegnfiQ?t=10) to see the Straw Hat tilt and the face turn in profile.
+
+[![Watch the demo on YouTube. The FaceCam tab shows the webcam feed, reconstructed face mesh, fitting controls and farmer preview.](docs/screenshots/facecam-menu.png)](https://youtu.be/JV9NjegnfiQ)
+
+| Smile and head tilt | Side profile |
+|:---:|:---:|
+| ![A smiling farmer tilts the Straw Hat outside the farmhouse.](docs/screenshots/farmer-front.png) | ![The farmer faces right with the live face in profile under the pixel hair and hat.](docs/screenshots/farmer-profile.png) |
 
 ## Project status
-
-For the **0.2.2 beta**, choose the [Nexus Mods download for your operating system](https://www.nexusmods.com/stardewvalley/mods/57663?tab=files). Each player ZIP includes the models and native libraries. No setup script is required. The GitHub source ZIP contains the code and artwork for developers who want to [build the mod](#build-and-verify).
 
 Single-player tests on Windows, Debian 13 and an Apple Silicon Mac confirmed live webcam tracking. The universal macOS download is signed with Developer ID and notarized by Apple. The Mac helper and library passed signature checks for both Apple Silicon and Intel.
 
@@ -16,19 +24,22 @@ Single-player tests on Windows, Debian 13 and an Apple Silicon Mac confirmed liv
 
 ## Using a compiled build
 
-The FaceCam tab shows the local webcam feed, the reconstructed mesh and a farmer preview. It saves changes to video scale, hair scale, hat scale, hat height and hair height automatically. The raw webcam preview stays on your device. See the `INSTALL.txt` inside your download for platform-specific instructions. The [source tree guide](INSTALL.txt) describes local developer builds.
+Choose the [Nexus Mods download for your operating system](https://www.nexusmods.com/stardewvalley/mods/57663?tab=files). Each ZIP includes the models, native libraries and platform-specific instructions in `INSTALL.txt`. No setup script is required.
 
 1. Close Stardew Valley and install [SMAPI](https://smapi.io/) in your Steam game folder. Follow the installer’s Steam launch instructions for your platform.
 2. Unzip the player build for your operating system. Move the entire `FarmerFaceCam` folder into the game’s `Mods` folder. You should see `Mods/FarmerFaceCam/manifest.json` alongside `FaceCam.dll` and the `assets` folder.
 3. Launch the game through Steam and look for `FaceCam ready` in the SMAPI console. SMAPI creates `config.json` on first launch.
+4. Load a farm, open the game menu and select **FaceCam** just left of Exit. Check **Camera** to start. The tab saves changes to video scale, hair scale, hat scale, hat height and hair height automatically.
+
+**Camera starts off each session.** In single-player, the preview stays private. In Steam co-op, turning on Camera shares a cutout of your head with other FaceCam players on the same map. The raw webcam preview stays on your device. Reopen the tab to check sharing status or stop the camera.
 
 To upgrade, move the old `FarmerFaceCam` folder outside `Mods` while the game is closed. Install the new folder, then copy your old `config.json` and any existing `fit.json` into it before launching.
 
-The player ZIP includes the CPU engine and the original model files.
-See the [inference build record](RUNTIME_AUDIT.md) for source hashes,
-attributions and verification.
-
 ## Build and verify
+
+The GitHub source ZIP contains the code and artwork for building the mod. The [source tree guide](INSTALL.txt) describes local developer builds. See the [inference build record](RUNTIME_AUDIT.md) for source hashes, attributions and verification.
+
+BallRoller Games licenses the original project under [MIT](LICENSE). See the [distribution notes](OPEN_SOURCE.md) and [Mac signing guide](MAC_SIGNING.md).
 
 ### Windows x64
 

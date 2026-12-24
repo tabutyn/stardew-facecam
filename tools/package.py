@@ -84,6 +84,8 @@ def source_archive():
             files[path.relative_to(ROOT).as_posix()] = path
     for name in ART:
         files['assets/' + name] = ROOT / 'assets' / name
+    for name in ('facecam-menu.png', 'farmer-front.png', 'farmer-profile.png'):
+        files['docs/screenshots/' + name] = ROOT / 'docs/screenshots' / name
     write_archive(f'StardewFaceCam-Source-{VERSION}.zip', 'stardew-facecam', files)
 
 
