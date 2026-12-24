@@ -80,6 +80,18 @@ foreach(float basis in new[]{.001f,.2f,.54f,.97f})
         "portrait below hair and both hat slices");
 }
 Console.WriteLine("PASS body and shirt below video, hair and hat above video");
+foreach (float menuScale in new[] { 1.35f, 1f, new Settings().PreviewScale(),
+    new Settings { HatScale = 150, HatHeight = 60 }.PreviewScale() })
+{
+    var sample = new FarmerDrawing.PreviewDraw(menuScale, null, null);
+    var body = new Vector2(433, 217);
+    var torso = sample.Place(body, body + new Vector2(0, 4));
+    var shirt = sample.Place(body, body + new Vector2(16, 60));
+    var shirtOffset = (shirt - torso) / (4 * menuScale);
+    Require(Vector2.Distance(shirtOffset, new Vector2(4, 14)) < .0001f,
+        "8-pixel shirt centered on 16-pixel torso at preview scale " + menuScale);
+}
+Console.WriteLine("PASS menu shirt placement at stock, native and fitted preview sizes");
 int anchors = 0;
 for (int f = 0; f < FarmerRenderer.featureYOffsetPerFrame.Length; f++)
 {

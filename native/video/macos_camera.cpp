@@ -3,6 +3,8 @@
 #include <cstring>
 #include <fcntl.h>
 #include <spawn.h>
+#include <poll.h>
+#include <chrono>
 #include <sys/socket.h>
 #include <sys/un.h>
 #include <sys/wait.h>
@@ -62,13 +64,24 @@ public:
             ::close(listener);listener=-1;
             unlink(path.c_str());
         }
+        // A frame spans many small Unix socket buffers. Waiting for the next
+        // chunk here avoids a full capture-loop sleep per buffer. Bound the
+        // time in read() so the worker can still see a stop request promptly.
+        const auto deadline=std::chrono::steady_clock::now()+std::chrono::milliseconds(20);
         for(;;) {
             bool prefix=received<sizeof header;
             void* target=prefix ? (void*)((unsigned char*)header+received) :
                 (void*)(pending.bgra.data()+(received-sizeof header));
             size_t left=sizeof header+(prefix?0:pending.bgra.size())-received;
             auto count=recv(peer,target,left,0);
-            if(count<0 && (errno==EAGAIN || errno==EINTR))return 1;
+            if(count<0 && errno==EINTR)return 1;
+            if(count<0 && (errno==EAGAIN || errno==EWOULDBLOCK)) {
+                if(!received || std::chrono::steady_clock::now()>=deadline)return 1;
+                pollfd fd{peer,POLLIN,0};
+                int ready=poll(&fd,1,4);
+                if(ready>0)continue;
+                return ready==0 || errno==EINTR ? 1:-1;
+            }
             if(count<=0)return -1;
             received+=size_t(count);
             if(received==sizeof header) {

@@ -4,6 +4,10 @@ The CPU engine is linked into `libFaceCamNative.dylib`. The camera helper
 and this one library need signatures. The earlier package with a second
 inference dylib has a different hash and its signatures cannot be reused.
 
+For a fresh release, use `--build` with the current source as described below.
+The old pinned 0.2.2 test kit predates the camera throughput and tracking
+fixes. Keep it out of the public downloads.
+
 ## Check the private kit
 
 Extract the signing kit with Finder and open a terminal in its

@@ -89,8 +89,7 @@ def source_archive():
 
 def package(platform, native, cache, check_dir):
     files = {name: ROOT / name for name in ('LICENSE', 'INSTALL.txt', 'NOTICES.txt')}
-    for name in ('manifest.json', 'config.json'):
-        files[name] = ROOT / 'mod' / name
+    files['manifest.json'] = ROOT / 'mod/manifest.json'
     files['FaceCam.dll'] = ROOT / 'mod/bin/Release/net6.0/FaceCam.dll'
     for name in ART:
         files['assets/' + name] = ROOT / 'assets' / name
@@ -102,7 +101,7 @@ def package(platform, native, cache, check_dir):
     for name in ('Runtime-Notices.txt', 'inference-sources.json'):
         files['licenses/' + name] = ROOT / 'licenses' / name
     # Cross-built Mac packages carry their compiler runtime notices.
-    for name in ('LLVM-libcxx.txt', 'LLVM-libunwind.txt', 'Zig-LICENSE.txt'):
+    for name in ('LLVM-libcxx.txt', 'LLVM-libcxxabi.txt', 'LLVM-libunwind.txt', 'Zig-LICENSE.txt'):
         if (native / name).is_file():
             files['licenses/' + name] = native / name
     if platform == 'macos':

@@ -8,18 +8,23 @@ This repository is self-contained apart from third-party dependencies and the pl
 
 ## Project status
 
-Version 0.2.2 is a source release. Build it with the instructions below. The GitHub source ZIP contains the code and artwork. The build fetches the pinned dependencies and packages a separate mod ZIP for SMAPI.
+For the **0.2.2 beta**, choose the [Nexus Mods download for your operating system](https://www.nexusmods.com/stardewvalley/mods/57663?tab=files). Each player ZIP includes the models and native libraries. No setup script is required. The GitHub source ZIP contains the code and artwork for developers who want to [build the mod](#build-and-verify).
 
-Windows single-player testing with a live webcam confirmed that Steam recognized the game and the farmer's face updated while wearing the straw hat. Windows and Linux passed camera fixture tests. The macOS test build passed Developer ID signature checks on Intel and Apple Silicon. Mac notarization, in-game testing on macOS and Linux, and [live Steam co-op testing](#live-qualification-still-needed) are still pending.
+Single-player tests on Windows, Debian 13 and an Apple Silicon Mac confirmed live webcam tracking. The universal macOS download is signed with Developer ID and notarized by Apple. The Mac helper and library passed signature checks for both Apple Silicon and Intel.
+
+**Steam co-op is experimental.** Simulated two- and four-player sessions passed. [Testing with separate Steam clients](#live-qualification-still-needed) is still pending.
 
 ## Using a compiled build
 
-See [the player guide](INSTALL.txt) for installation, privacy and controls. The FaceCam tab shows the local webcam feed, the reconstructed mesh and a farmer preview. It saves changes to video scale, hair scale, hat scale, hat height and hair height automatically. The raw webcam preview stays on your device.
+The FaceCam tab shows the local webcam feed, the reconstructed mesh and a farmer preview. It saves changes to video scale, hair scale, hat scale, hat height and hair height automatically. The raw webcam preview stays on your device. See the `INSTALL.txt` inside your download for platform-specific instructions. The [source tree guide](INSTALL.txt) describes local developer builds.
 
-Extract the one FarmerFaceCam folder from the ZIP for your platform into
-SMAPI's Mods folder. It includes the CPU engine and the original model files.
-There is no setup script or inference download. Use a clean mod folder when
-upgrading. Preserve your config.json and any existing fit.json and leave any old runtime files behind.
+1. Close Stardew Valley and install [SMAPI](https://smapi.io/) in your Steam game folder. Follow the installer’s Steam launch instructions for your platform.
+2. Unzip the player build for your operating system. Move the entire `FarmerFaceCam` folder into the game’s `Mods` folder. You should see `Mods/FarmerFaceCam/manifest.json` alongside `FaceCam.dll` and the `assets` folder.
+3. Launch the game through Steam and look for `FaceCam ready` in the SMAPI console. SMAPI creates `config.json` on first launch.
+
+To upgrade, move the old `FarmerFaceCam` folder outside `Mods` while the game is closed. Install the new folder, then copy your old `config.json` and any existing `fit.json` into it before launching.
+
+The player ZIP includes the CPU engine and the original model files.
 See the [inference build record](RUNTIME_AUDIT.md) for source hashes,
 attributions and verification.
 

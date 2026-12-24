@@ -89,6 +89,22 @@ VideoImage webcamFrame(const VideoImage& image, int height, int shift) {
     return out;
 }
 
+// Place a single close-up face across the seam between the detector's
+// overlapping left and right crops on a 1080p camera.
+VideoImage closeUp(const VideoImage& image, int height, int shift) {
+    VideoImage out{1920,1080,std::vector<std::byte>(1920*1080*4,std::byte{95})};
+    for (int y=0; y<1080; ++y) {
+        int sy=350+(y-540)*int(image.height)/height;
+        if (sy<0 || sy>=int(image.height)) continue;
+        for (int x=0; x<1920; ++x) {
+            int sx=int(image.width)/2+(x-960-shift)*int(image.height)/height;
+            if (sx<0 || sx>=int(image.width)) continue;
+            std::copy_n(&image.bgra[(sy*image.width+sx)*4],4,&out.bgra[(y*1920+x)*4]);
+        }
+    }
+    return out;
+}
+
 void checkMesh(const std::filesystem::path& dir) {
     FaceMesh renderer(dir);
     std::ifstream file(dir/"canonical_face_model.obj");
@@ -498,6 +514,21 @@ int main(int argc, char** argv) try {
     check(!tracker.frame(left).valid(), "second face outside local crop");
     check(tracker.frame(image).valid(), "reacquire after loss");
     check(!tracker.frame(two).valid(), "reject second face while tracking");
+    for (int height : {1680,1920}) {
+        for (int shift : {-80,-40,0,200,280,360,400}) {
+            auto sensor=closeUp(image,height,shift);
+            auto face=tracker.track(sensor);
+            check(face.has_value(),"lost single face at a widescreen crop seam");
+            Landmarks crop;
+            auto masked=tracker.mask(sensor,*face,&crop);
+            check(masked.valid(),"invalid close-up mask");
+            preview(masked,front.data());
+            check(profiles.render(front.data(),atlas.data(),nullptr,&crop),"missing close-up mesh");
+        }
+    }
+    check(!tracker.track(left) && !tracker.track(two), "reject two faces after close-up tracking");
+    check(!tracker.track(blank), "clear close-up tracking on empty frame");
+    std::cout << "PASS 14 close-up meshes at 1080p, two-face rejection and blank scene" << std::endl;
     int clear = 0, top = side, bottom = 0;
     auto contaminated = head;
     for (int i = 0; i < pixels; ++i) if (head.bgra[4*i+3] == std::byte{}) {

@@ -80,22 +80,23 @@ internal sealed class MenuPreview : IDisposable
         int feet = area.Bottom - 12;
         var origin = new Vector2(area.Center.X - 32 * scale, feet - 128 * scale);
         bool prior = FarmerRenderer.isDrawingForUI;
+        var priorPreview = FarmerDrawing.Preview;
         bool bath = who.bathingClothes.Value;
         int frame = bath ? 108 : 0;
         try
         {
             FarmerRenderer.isDrawingForUI = true;
-            FarmerDrawing.PreviewHead = head;
-            FarmerDrawing.PreviewTurn = turn;
+            // Stardew scales the shirt texture but leaves its offset in full-size
+            // pixels. Lay out at native size, then scale all layers about the body.
+            FarmerDrawing.Preview = new(scale, head, turn);
             who.FarmerRenderer.draw(b, new FarmerSprite.AnimationFrame(0, frame, false, false),
                 frame, new Rectangle(0, bath ? 576 : 0, 16, 32), origin, Vector2.Zero, .8f, 2,
-                Color.White, 0f, scale, who);
+                Color.White, 0f, 1f, who);
             if (turn?.Active == true) FarmerDraws++;
         }
         finally
         {
-            FarmerDrawing.PreviewHead = null;
-            FarmerDrawing.PreviewTurn = null;
+            FarmerDrawing.Preview = priorPreview;
             FarmerRenderer.isDrawingForUI = prior;
         }
     }

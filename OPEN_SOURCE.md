@@ -5,7 +5,7 @@
 BallRoller Games licenses the original mod, extracted video code and
 procedural artwork under [MIT](LICENSE). Third-party files keep their own
 terms. The public repository contains the source and original assets.
-Player builds and signing kits are distributed separately during testing.
+Player builds are distributed through [Nexus Mods](https://www.nexusmods.com/stardewvalley/mods/57663?tab=files). Signing kits stay private.
 
 Run `python3 tools/package.py source` from the project root. The resulting
 `dist/0.2.2/StardewFaceCam-Source-0.2.2.zip` is the source distribution. Keep the
@@ -49,7 +49,7 @@ d07b5e69308411161286ea4e48be2ea3e9ab62745143fcb0cb4acced0517e341  wheel
 
 ## Binary release checklist
 
-Use the self-contained ZIPs in `dist/0.2.2`. The earlier bundles,
+Use the verified player ZIPs in `dist/0.2.2/Nexus-57663/`. The earlier bundles,
 separate-runtime ZIPs and signing kits are obsolete for this release.
 
 - [x] Build XNNPACK directly from six pinned source archives, including its
@@ -65,11 +65,14 @@ separate-runtime ZIPs and signing kits are obsolete for this release.
 - [x] Verify the signed 0.2.2 Mac helper and integrated library on Intel and
   Apple Silicon with Developer ID. Load the library on Apple Silicon.
 - [x] Check Windows Steam single-player with a live webcam and local-only video.
-- [ ] Notarize the Mac package and test a fresh download with Gatekeeper enabled.
-- [ ] Test actual camera access, permission denial and recovery on target
-  hardware. Complete [live co-op qualification](README.md#live-qualification-still-needed)
+- [x] Notarize the Mac package, staple the helper and check a fresh extraction
+  with Gatekeeper enabled.
+- [x] Test live camera access in single-player on Windows, Linux and macOS.
+- [ ] Test permission denial and recovery across supported hardware.
+- [ ] Complete [live co-op qualification](README.md#live-qualification-still-needed)
   with separate Steam clients, including map changes and reconnects.
-- [ ] Compare final hashes after signing and publish only the reviewed artifacts.
+- [x] Compare the final ZIP hashes after signing and verify the shared manifest,
+  managed assembly, models and artwork across all three downloads.
 
 BallRoller Games' original files remain MIT. Keep third-party terms intact.
 The inference dependency review applies only to these exact source inputs.

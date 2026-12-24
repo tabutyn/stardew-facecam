@@ -55,8 +55,27 @@ struct Search {
     bool multiple = false;
 };
 
-Search detect(Model& model, const VideoImage& image, float cx, float cy, float size) {
-    model.run(image, cx, cy, size, 128);
+constexpr float acquireScore = .65f;
+
+// Overlapping crops on a wide camera can each contain part of the same
+// face. Before treating a weak, conflicting box as a second person, check
+// it against the original pixels with the same crop used by track().
+struct FaceChecks {
+    Model& mesh;
+    const VideoImage& image;
+    int remaining = 4;
+
+    bool plausible(Face box) {
+        // Strong detections and excessive ambiguity always block tracking.
+        if (box.score >= acquireScore || remaining == 0) return true;
+        --remaining;
+        mesh.run(image, box.x, box.y-.08f*box.size, 1.85f*box.size, 192, true);
+        return mesh.tensor(1,1)[0] > .55f;
+    }
+};
+
+Search detect(Model& model, FaceChecks& checks, float cx, float cy, float size) {
+    model.run(checks.image, cx, cy, size, 128);
     const auto* boxes = model.tensor(0, 896 * 16);
     const auto* scores = model.tensor(1, 896);
     std::vector<Face> hits;
@@ -77,7 +96,10 @@ Search detect(Model& model, const VideoImage& image, float cx, float cy, float s
     Face mean{};
     for (auto h : hits) {
         // Reject a separate detection rather than switching to another person.
-        if (distance(best, h) > .48f * best.size) return {std::nullopt, true};
+        if (distance(best, h) > .48f * best.size) {
+            if (checks.plausible(h)) return {std::nullopt, true};
+            continue;
+        }
         mean.x += h.x * h.score;
         mean.y += h.y * h.score;
         mean.size += h.size * h.score;
@@ -95,18 +117,23 @@ bool sameFace(Face a, Face b) {
 // The detector only sees 128x128. Downscaling an entire wide sensor can turn
 // a perfectly usable webcam face into a handful of pixels. Check the whole
 // scene for ambiguity first, then revisit a smaller square at native resolution.
-Search locate(Model& detector, const VideoImage& source, const std::optional<Face>& last) {
+Search locate(Model& detector, Model& mesh, const VideoImage& source, const std::optional<Face>& last) {
     float cx = source.width * .5f, cy = source.height * .5f;
     float narrow = float(std::min(source.width, source.height));
     float wide = float(std::max(source.width, source.height));
-    auto scene = detect(detector, source, cx, cy, wide);
+    FaceChecks checks{mesh, source};
+    auto scene = detect(detector, checks, cx, cy, wide);
     if (scene.multiple) return scene;
     auto candidate = scene.face;
     auto refine = [&](float x, float y, float extent) {
-        auto next = detect(detector, source, x, y, extent);
+        auto next = detect(detector, checks, x, y, extent);
         if (next.multiple) return false;
         if (!next.face) return true;
-        if (candidate && !sameFace(*next.face, *candidate)) return false;
+        if (candidate && !sameFace(*next.face, *candidate)) {
+            if (!checks.plausible(*next.face)) return true;
+            if (checks.plausible(*candidate)) return false;
+            candidate.reset();
+        }
         if (!candidate || next.face->score > candidate->score) candidate = next.face;
         return true;
     };
@@ -120,14 +147,20 @@ Search locate(Model& detector, const VideoImage& source, const std::optional<Fac
         float extent = std::clamp(last->size * 3.5f, narrow * .33f, wide);
         if (!refine(last->x, last->y, extent)) return {std::nullopt, true};
     }
-    if (!candidate || candidate->score < .65f) {
+    if (!candidate || candidate->score < acquireScore) {
         if (narrow < .95f * wide && !refine(cx, cy, narrow)) return {std::nullopt, true};
-        if ((!candidate || candidate->score < .65f) &&
+        if ((!candidate || candidate->score < acquireScore) &&
             !refine(cx, cy, narrow * .60f)) return {std::nullopt, true};
     }
     if (!candidate) return {};
+    // Recenter on a marginal detection before giving up. A face at the
+    // seam of the side crops may only be complete in this closer view.
+    if (candidate->score < acquireScore) {
+        float extent = std::clamp(candidate->size * 3.f, narrow * .33f, wide);
+        if (!refine(candidate->x, candidate->y, extent)) return {std::nullopt, true};
+    }
     bool continuous = last && sameFace(*candidate, *last);
-    if (candidate->score < (continuous ? .52f : .65f)) return {};
+    if (candidate->score < (continuous ? .52f : acquireScore)) return {};
     return {candidate};
 }
 }
@@ -268,7 +301,7 @@ std::optional<TrackedFace> Tracker::track(const VideoImage& source,TrackingTimes
         stage+=std::chrono::duration<double,std::milli>(end-mark).count();
         mark=end;
     };
-    auto [face, multiple] = locate(impl->detector, source, previous);
+    auto [face, multiple] = locate(impl->detector, impl->mesh, source, previous);
     if (times) record(times->detect);
     if (multiple) { previous.reset(); return {}; }
     // Fresh landmarks can keep a steep look alive even if the small

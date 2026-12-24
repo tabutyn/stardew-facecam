@@ -19,14 +19,25 @@ Choose your ZIP
 
 Install
 
-1. Close the game. Use an isolated game copy and test farm for first use.
-   Each participant including the host needs SMAPI 4.5.2 from https://smapi.io/
-   and the matching FaceCam version for their operating system.
-2. Extract FarmerFaceCam into the Mods folder used by that SMAPI instance.
-   Verify Mods/FarmerFaceCam/manifest.json exists. Keep assets together.
-   When upgrading, keep your config.json and any old fit.json.
-3. Load a farm. Open the pause menu and choose the camera tab immediately
+1. Close Stardew Valley. Install SMAPI 4.5.2 from https://smapi.io/ into
+   your Steam game folder. On Windows, follow the installer's instructions
+   for Steam launch options. On Linux and macOS, use the regular Play button.
+2. Unzip the FaceCam build for your operating system. Move the whole
+   FarmerFaceCam folder into the game's Mods folder. Check that FaceCam.dll
+   and manifest.json are directly inside Mods/FarmerFaceCam.
+3. Launch Stardew Valley through Steam. Look for "FaceCam ready" in SMAPI.
+   Load a farm, open the pause menu and choose the camera tab immediately
    left of Exit. Check Camera to start. Uncheck it to stop.
+
+For co-op, the host and everyone using FaceCam need the same FaceCam
+version for their respective operating systems.
+
+Updates
+
+Close the game. Move the old FarmerFaceCam folder outside Mods and install
+the new folder as above. Copy config.json and any older fit.json from the
+old folder into the new one before starting the game. On a fresh install,
+SMAPI creates config.json with the default settings on first launch.
 
 Playing
 

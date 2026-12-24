@@ -17,8 +17,11 @@ internal static class FarmerDrawing
     internal const float DefaultScale = 2.5f;
     internal const float Scale = DefaultScale;
     // Bound only for the nested call to draw the menu sample on the UI thread.
-    internal static Texture2D? PreviewHead;
-    internal static HeadTurn? PreviewTurn;
+    internal readonly record struct PreviewDraw(float Scale, Texture2D? Head, HeadTurn? Turn)
+    {
+        internal Vector2 Place(Vector2 body, Vector2 position) => body + (position - body) * Scale;
+    }
+    internal static PreviewDraw? Preview;
     internal static Settings Fitting = new();
     private readonly record struct Depth(float Base, Layer Layer, bool Dye);
 
@@ -183,9 +186,16 @@ internal static class FarmerDrawing
         // Bed tiles still use the normal farmer frame. The bed's own
         // foreground pass draws the blanket over the farmer. Frame 5 is
         // the separate, horizontal pass-out pose.
-        bool sample = FarmerRenderer.isDrawingForUI && PreviewTurn != null && who == Game1.player;
-        var head = sample ? PreviewHead : Heads.GetValueOrDefault(who.UniqueMultiplayerID);
-        var turn = sample ? PreviewTurn : Profiles.GetValueOrDefault(who.UniqueMultiplayerID);
+        var preview = Preview.GetValueOrDefault();
+        bool sample = Preview.HasValue && FarmerRenderer.isDrawingForUI && who == Game1.player;
+        float nativePixel = pixel;
+        if (sample)
+        {
+            position = preview.Place(body, position);
+            pixel *= preview.Scale;
+        }
+        var head = sample ? preview.Head : Heads.GetValueOrDefault(who.UniqueMultiplayerID);
+        var turn = sample ? preview.Turn : Profiles.GetValueOrDefault(who.UniqueMultiplayerID);
         if (pixel > 0 && (!FarmerRenderer.isDrawingForUI || sample) && currentFrame != 5 && facingDirection is >= 0 and <= 3 &&
             (uint)currentFrame < FarmerRenderer.featureYOffsetPerFrame.Length &&
             (uint)currentFrame < FarmerRenderer.featureXOffsetPerFrame.Length &&
@@ -203,7 +213,8 @@ internal static class FarmerDrawing
             int height = renderer.heightOffset.Value;
             int dx = FarmerRenderer.featureXOffsetPerFrame[currentFrame];
             Vector2 anchor = body + origin + renderer.positionOffset;
-            Vector2 neck = Neck(anchor, origin, rotation, pixel, dx, dy, facingDirection, height);
+            Vector2 neck = Neck(anchor, origin, rotation, nativePixel, dx, dy, facingDirection, height);
+            if (sample) neck = preview.Place(body, neck);
             switch (pass.Layer)
             {
                 case Layer.Base when source is { } rect:
@@ -224,7 +235,8 @@ internal static class FarmerDrawing
                 case Layer.Hat:
                 case Layer.HatMaskUp:
                 case Layer.Hair:
-                    var unrotated = Neck(anchor, origin, 0, pixel, dx, dy, facingDirection, height);
+                    var unrotated = Neck(anchor, origin, 0, nativePixel, dx, dy, facingDirection, height);
+                    if (sample) unrotated = preview.Place(body, unrotated);
                     var pivot = origin + (unrotated - position) / pixel;
                     bool hat = pass.Layer != Layer.Hair;
                     // Compute the neck from the unmodified body animation.

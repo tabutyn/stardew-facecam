@@ -71,7 +71,6 @@ $bundle = [ordered]@{
     'licenses/Runtime-Notices.txt' = "$root\licenses\Runtime-Notices.txt"
     'licenses/inference-sources.json' = "$root\licenses\inference-sources.json"
     'manifest.json' = "$root\mod\manifest.json"
-    'config.json' = "$root\mod\config.json"
     'FaceCam.dll' = "$root\mod\bin\Release\net6.0\FaceCam.dll"
     'LICENSE' = "$root\LICENSE"
     'INSTALL.txt' = "$root\INSTALL.txt"
