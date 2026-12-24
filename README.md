@@ -1,3 +1,5 @@
+![Farmer FaceCam for Stardew Valley — a farmer in profile beside a wireframe face preview at sunset.](docs/screenshots/farmer-facecam-cover.png)
+
 # Farmer FaceCam
 
 Farmer FaceCam puts your live webcam face on your Stardew Valley farmer. Smile, tilt your head or turn to the side and your farmer’s face, hair and hat move with you.
